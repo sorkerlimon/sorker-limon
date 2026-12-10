@@ -3,48 +3,54 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  color-scheme: light;
-  --background: #f4efe7;
-  --foreground: #16191f;
-  --muted: #4e5663;
-  --coral: #c0362a;
-  --coral-strong: #cf4632;
-  --line: rgba(22, 25, 31, 0.12);
-  --line-strong: rgba(22, 25, 31, 0.22);
-  --card: #fffcf8;
-  --dot: #0c7a4b;
-  --glow: rgba(207, 70, 50, 0.16);
-  --glow-blue: rgba(36, 84, 130, 0.08);
-  --card-shadow: 0 18px 40px -28px rgba(28, 24, 18, 0.45);
-  --grain: 0.09;
+  color-scheme: dark;
+  --background: #080a0f;
+  --background-secondary: #10141c;
+  --foreground: #f5f3ef;
+  --muted: #9298a3;
+  --accent: #f15a3b;
+  --accent-strong: #e04a2c;
+  --line: #262b35;
+  --line-strong: #343a46;
+  --card: #121720;
+  --dot: #22c55e;
+  --glow: rgba(241, 90, 59, 0.14);
+  --glow-blue: rgba(78, 126, 176, 0.1);
+  --card-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.65);
+  --grain: 0.1;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #081018;
-  --foreground: #f3f1eb;
-  --muted: #b4bdcb;
-  --coral: #f09988;
-  --coral-strong: #cf4632;
-  --line: rgba(243, 241, 235, 0.12);
-  --line-strong: rgba(243, 241, 235, 0.24);
-  --card: #101a2b;
-  --dot: #3ddc84;
-  --glow: rgba(240, 153, 136, 0.18);
-  --glow-blue: rgba(78, 126, 176, 0.16);
-  --card-shadow: none;
-  --grain: 0.14;
+  --background: #080a0f;
+  --background-secondary: #10141c;
+  --foreground: #f5f3ef;
+  --muted: #9298a3;
+  --accent: #f15a3b;
+  --accent-strong: #e04a2c;
+  --line: #262b35;
+  --line-strong: #343a46;
+  --card: #121720;
+  --dot: #22c55e;
+  --glow: rgba(241, 90, 59, 0.14);
+  --glow-blue: rgba(78, 126, 176, 0.1);
+  --card-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.65);
+  --grain: 0.1;
 }
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-manrope: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-coral: var(--coral);
-  --color-coral-strong: var(--coral-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-coral: var(--accent);
+  --color-coral-strong: var(--accent-strong);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-card: var(--card);
@@ -53,7 +59,7 @@
 
 html {
   background: var(--background);
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 6.5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -71,8 +77,8 @@ body {
   min-height: 100%;
   background-color: var(--background);
   background-image:
-    radial-gradient(980px 520px at 8% -12%, var(--glow), transparent 58%),
-    radial-gradient(760px 460px at 100% 0%, var(--glow-blue), transparent 52%);
+    radial-gradient(920px 480px at 12% -8%, var(--glow), transparent 58%),
+    radial-gradient(760px 420px at 92% 4%, var(--glow-blue), transparent 55%);
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
@@ -89,12 +95,12 @@ body::before {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--coral) 38%, transparent);
+  background: color-mix(in srgb, var(--accent) 38%, transparent);
   color: var(--foreground);
 }
 
 :focus-visible {
-  outline: 2px solid var(--coral);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -126,32 +132,10 @@ p {
   clip: auto;
   white-space: normal;
   border-radius: 999px;
-  background: var(--coral-strong);
+  background: var(--accent-strong);
   color: #fff;
   padding: 0.6rem 1rem;
   font-weight: 600;
-}
-
-.caret {
-  display: inline-block;
-  width: 0.045em;
-  min-width: 2px;
-  height: 0.78em;
-  margin-left: 0.07em;
-  background: currentColor;
-  vertical-align: -0.04em;
-  animation: caret-blink 1.05s steps(1, end) infinite;
-}
-
-@keyframes caret-blink {
-  0%,
-  45% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
 }
 
 .pulse-dot {
@@ -172,74 +156,110 @@ p {
   }
 }
 
-.marquee-track {
+.tech-strip-row {
   display: flex;
-  width: max-content;
-  animation: marquee 46s linear infinite;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  row-gap: 0.75rem;
 }
 
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
+.tech-strip-col {
+  display: flex;
+  width: 50%;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  box-sizing: border-box;
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
+.tech-strip-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.375rem;
+}
+
+@media (min-width: 768px) {
+  .tech-strip-col {
+    width: max-content;
   }
-  to {
-    transform: translateX(-50%);
+
+  .tech-strip-tools {
+    flex-wrap: nowrap;
   }
 }
 
-@media (scripting: none) {
-  .intro-safe,
-  .intro-safe path {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    stroke-dashoffset: 0 !important;
-    stroke-dasharray: none !important;
+@media (min-width: 1024px) {
+  .tech-strip-row {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    row-gap: 0;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .caret,
-  .pulse-dot,
-  .marquee-track {
-    animation: none;
-  }
+.hero-video-shell {
+  background: #080a0f;
+}
 
-  .pulse-dot {
-    opacity: 0;
-  }
+.hero-video {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: calc(100% - 100px);
+  width: auto;
+  max-width: none;
+  object-fit: cover;
+  object-position: right bottom;
+  /* Soft dissolve into #080a0f on top/left; soft right fade if it doesn't meet the edge */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
 
-  .marquee-track {
-    width: 100%;
-    max-width: 76rem;
-    margin-inline: auto;
-    flex-wrap: wrap;
-    justify-content: center;
-    row-gap: 0.75rem;
-    padding-inline: 1.25rem;
+@media (max-width: 1023px) {
+  .hero-video {
+    /* Mobile: keep subject readable without stretching */
+    height: min(72vh, calc(100% - 88px));
+    max-width: 100%;
+    object-position: 72% 28%;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 22%, #000 92%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 14%, #000 78%, transparent 100%);
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 22%, #000 92%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 14%, #000 78%, transparent 100%);
   }
+}
 
-  .marquee-track [data-clone="true"] {
-    display: none;
-  }
+.hero-mark {
+  color: inherit;
+  transition: color 400ms ease;
+}
 
-  .hero-in,
-  .hero-scan,
-  .hero-scroll-line {
-    animation: none;
-  }
+.hero-mark.is-on {
+  color: var(--accent);
+}
+
+.hero-mark-instant {
+  transition: none;
+}
+
+.hero-in {
+  animation: hero-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes hero-in {
   from {
     opacity: 0;
     transform: translateY(18px);
-    filter: blur(14px);
+    filter: blur(12px);
   }
   to {
     opacity: 1;
@@ -248,90 +268,48 @@ p {
   }
 }
 
-.hero-in {
-  animation: hero-in 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+.agent-flow-line {
+  stroke-dasharray: 4 8;
+  animation: agent-dash 18s linear infinite;
 }
 
-.hero-video {
-  object-fit: cover;
-  /* Portrait phones: keep the face in frame, right of center. */
-  object-position: 76% 30%;
-}
-
-@media (min-width: 1024px) {
-  .hero-video {
-    /* 16:9 frame: person stays right of center, ring stays on the right edge. */
-    object-position: 50% 40%;
-  }
-}
-
-.hero-title {
-  font-size: clamp(2.45rem, 12vw, 3.25rem);
-}
-
-@media (min-width: 640px) {
-  .hero-title {
-    /* Sized so the longest first line ("Automate your Deployments", ~12.72em wide)
-       fits on one line across the full content width (viewport minus the
-       horizontal padding: 2x3rem from sm, 2x4rem from lg). */
-    font-size: clamp(2rem, 6.6vw, 8.5rem);
-    max-width: none;
-  }
-}
-
-.hero-bottom-fade {
-  background: linear-gradient(to top, var(--background), transparent);
-}
-
-.hero-scan {
-  position: absolute;
-  top: 0;
-  inset-inline: 0;
-  height: 22%;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(240, 160, 110, 0.09),
-    transparent
-  );
-  mix-blend-mode: screen;
-  animation: hero-scan 8.5s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes hero-scan {
-  from {
-    transform: translateY(-120%);
-  }
+@keyframes agent-dash {
   to {
-    transform: translateY(520%);
+    stroke-dashoffset: -240;
   }
 }
 
-.hero-scroll-line {
-  display: block;
-  width: 1px;
-  height: 2.4rem;
-  background: linear-gradient(to bottom, rgba(244, 240, 232, 0.85), transparent);
-  transform-origin: top;
-  animation: hero-scroll 1.8s ease-in-out infinite;
+.agent-node-glow {
+  animation: agent-pulse 3.2s ease-in-out infinite;
 }
 
-@keyframes hero-scroll {
-  0% {
-    transform: scaleY(0.35);
-    opacity: 0.35;
+@keyframes agent-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
   }
   50% {
-    transform: scaleY(1);
     opacity: 1;
-  }
-  100% {
-    transform: scaleY(0.35);
-    opacity: 0.35;
   }
 }
 
-.hero-grain {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/></svg>");
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot,
+  .hero-in,
+  .agent-flow-line,
+  .agent-node-glow {
+    animation: none;
+  }
+
+  .pulse-dot {
+    opacity: 0;
+  }
+
+  .hero-mark {
+    transition: none;
+  }
+
+  .hero-mark.is-on {
+    color: var(--accent);
+  }
 }

@@ -13,7 +13,13 @@ export function JsonLd() {
         description: site.description,
         jobTitle: site.role,
         address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
-        knowsAbout: ["AI agents", "DevSecOps", "Cloud security", "LLM evals"],
+        knowsAbout: [
+          "DevSecOps",
+          "Cloud infrastructure",
+          "AI engineering",
+          "Security automation",
+          "CI/CD",
+        ],
       },
       {
         "@type": "WebSite",

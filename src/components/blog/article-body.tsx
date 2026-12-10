@@ -17,7 +17,7 @@ const components: Components = {
   h2: ({ children }) => {
     const id = headingId(plain(children));
     return (
-      <h2 id={id} className="mt-12 scroll-mt-28 font-display text-3xl font-semibold tracking-[-0.03em]">
+      <h2 id={id} className="mt-12 scroll-mt-32 font-display text-3xl font-semibold tracking-[-0.03em]">
         <a href={`#${id}`}>{children}</a>
       </h2>
     );
@@ -25,7 +25,7 @@ const components: Components = {
   h3: ({ children }) => {
     const id = headingId(plain(children));
     return (
-      <h3 id={id} className="mt-8 scroll-mt-28 font-display text-2xl font-semibold tracking-[-0.03em]">
+      <h3 id={id} className="mt-8 scroll-mt-32 font-display text-2xl font-semibold tracking-[-0.03em]">
         <a href={`#${id}`}>{children}</a>
       </h3>
     );

@@ -7,10 +7,9 @@ export const llmGateway: Project = {
     "One front door for model calls. It checks the caller, redacts secrets, and keeps enough of a log to replay a bad answer.",
   year: "2026",
   role: "Engineer",
-  category: "DevSecOps",
+  category: "AI Agents",
   stack: ["TypeScript", "Gateway", "DLP", "OIDC", "Evals"],
-  metric: "100%",
-  metricLabel: "prompts through the gate",
+  highlight: "Caller auth, secret redaction, policy checks, and replayable logs for model traffic.",
   problem:
     "People pasted tickets, keys, and customer text into whatever model tab was open. There was no log, and no way to say no.",
   approach: [
@@ -21,15 +20,13 @@ export const llmGateway: Project = {
   ],
   architecture: ["Caller", "Auth", "Redaction", "Policy", "Model", "Replay log"],
   results: [
-    { value: "0", label: "Direct provider keys left in the apps I migrated" },
-    { value: "Local", label: "Secrets stripped before the model sees them" },
-    { value: "Replay", label: "Every call can be scored in an eval" },
+    { value: "Gateway", label: "Single controlled front door for model calls" },
+    { value: "Local DLP", label: "Secrets stripped before the model sees them" },
+    { value: "Replay", label: "Calls can be reviewed and scored later" },
   ],
   learned:
     "Redaction has to be boring and local. If it is slow, people route around it.",
-  links: [
-    { label: "GitHub", href: "#links" },
-    { label: "Live demo", href: "#links" },
-  ],
+  links: [],
   cover: "gateway",
+  featured: true,
 };

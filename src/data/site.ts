@@ -1,89 +1,100 @@
 /**
- * All public copy for the portfolio.
- * Edit this file to change projects, the bio, experience, skills, and contact links.
- *
+ * Public copy for the portfolio.
+ * Edit this file to change navigation, bio, experience, skills, and contact links.
  * Project case studies live in src/data/projects.
- *
- * Hero sentences stay still. Only the coral word in each sentence rotates.
  */
 
 export const site = {
   name: "MD Limon",
   shortName: "Limon",
-  role: "DevOps / DevSecOps Engineer",
+  role: "DevSecOps Engineer",
   location: "Dhaka, Bangladesh",
   url: "https://mdlimon.com",
   email: "hello@mdlimon.com",
   description:
-    "MD Limon is a DevOps and DevSecOps engineer. I build AI agents and work on cloud and security infrastructure.",
-  tagline: "Transform your Edge with AI.",
+    "MD Limon is a DevOps engineer with 5+ years of experience delivering cloud infrastructure, CI/CD automation, and AI-powered systems for SaaS, FinTech, and EdTech products.",
+  tagline: "Building secure systems for a smarter future.",
 
   nav: [
-    { label: "Work", href: "/#work" },
-    { label: "About", href: "/#about" },
+    { label: "Home", href: "/#top" },
+    { label: "Projects", href: "/#projects" },
+    { label: "Expertise", href: "/#expertise" },
     { label: "Experience", href: "/#experience" },
-    { label: "Blog", href: "/blog" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Insights", href: "/#insights" },
   ],
 
   cta: {
-    label: "Let's talk",
+    label: "Let's Talk",
     href: "/#contact",
   },
 
-  hero: {
-    eyebrow: "MD Limon — DevSecOps Engineer · AI Agents · Cloud Security",
-    /** Each sentence stays put. `words` rotate in the coral slot, longest first in the width. */
-    sentences: [
-      {
-        id: "every",
-        before: "Every",
-        after: "needs an AI Agent.",
-        words: ["Business", "Startup", "Team", "Store", "Agency", "Workflow"],
-      },
-      {
-        id: "secure",
-        before: "Secure your",
-        after: "with AI Agents.",
-        words: ["Infrastructure", "Code", "Cloud", "Pipeline", "Kubernetes", "APIs"],
-      },
-      {
-        id: "automate",
-        before: "Automate your",
-        after: "with AI Agents.",
-        words: ["Operations", "Deployments", "Workflows", "Pipeline", "Support", "Reports"],
-      },
-    ],
+  availability: {
+    label: "Available for work",
   },
+
+  /** TODO: replace with your real GitHub profile URL */
+  githubUrl: "https://github.com/YOUR_GITHUB_USERNAME",
+
+  hero: {
+    eyebrow: "DevSecOps Engineer · Agentic AI · Cloud Security",
+    rotatingWords: ["Build", "Secure", "Automate"],
+    description:
+      "I build secure cloud infrastructure and AI agents that automate business workflows.",
+    primaryCta: { label: "Explore My Projects", href: "/#projects" },
+    secondaryCta: { label: "Download CV", href: "/MD_Limon.pdf" },
+    cvPath: "/MD_Limon.pdf",
+    trust: [
+      { value: "5+", label: "Years of engineering experience" },
+      { value: "50+", label: "Production deployments" },
+      { value: "FinTech & EdTech", label: "Industry focus" },
+    ],
+    portrait: {
+      src: "/images/portrait.jpg",
+      alt: "Professional portrait of MD Limon",
+    },
+  },
+
+  /** Grouped tech strip — add a category or tool here to update the hero footer. */
+  techStrip: [
+    { category: "Cloud & IaC", tools: ["AWS", "Terraform"] },
+    { category: "Containers", tools: ["Docker", "Kubernetes"] },
+    { category: "CI/CD & GitOps", tools: ["GitHub Actions", "Argo CD"] },
+    { category: "Observability", tools: ["Grafana", "Prometheus"] },
+    { category: "AI & Automation", tools: ["Python", "FastAPI", "RAG"] },
+  ],
 
   work: {
     eyebrow: "Selected work",
-    title: "Projects I have shipped.",
-    lede: "Pipelines, cloud security, on-call agents, and the Bangla studio. Open a project for the problem, the approach, and what it taught me.",
+    title: "Engineering That\nSolves Real Problems.",
+    lede: "A collection of systems, infrastructure, and applications I've helped build, deploy, and scale.",
   },
 
   about: {
-    eyebrow: "About",
-    title: "I build agents, and I tell stories.",
-    lede: "I am based in Dhaka. I am a DevOps and DevSecOps engineer. I build AI agents, and I work on cloud and security infrastructure. I also make Bangla audiobooks and short-form story videos.",
+    eyebrow: "A little about me",
+    title: "Engineering Beyond\nThe Ordinary.",
     paragraphs: [
-      "Most of my engineering work is the unglamorous part: the handoff, the eval, the thing that still runs on a Tuesday. I would rather ship one system I can explain than a pile of demos.",
-      "On the other side of the desk I have a small studio. I write stories in Bangla, record them in my own voice, and cut them for YouTube Shorts and TikTok. Same person. Different craft.",
+      "I'm a BSc Engineering graduate in Computer Science & Engineering from World University of Bangladesh (2022, CGPA 3.46/4.00), with over five years of hands-on experience across IT infrastructure, DevOps, cloud technologies, and backend development.",
+      "I deliver cloud infrastructure, CI/CD automation, and system reliability for SaaS, FinTech, and EdTech products—while building and operating AI-powered services including RAG pipelines and LLM-integrated APIs.",
+      "I enjoy solving complex infrastructure challenges, automating repetitive processes, and turning ideas into production-ready applications.",
     ],
-    skills: [
-      "DevSecOps",
-      "Kubernetes",
-      "Cloud security",
-      "AI agents",
-      "Python",
-      "TypeScript",
-      "Voice & audio",
-      "Bangla writing",
-    ],
-    stats: [
-      { value: "Dhaka", label: "Based in Bangladesh" },
-      { value: "Agents", label: "What I build" },
-      { value: "Bangla", label: "Stories I record" },
+    focus: [
+      {
+        index: "01",
+        title: "Infrastructure",
+        description:
+          "Designing and managing reliable cloud infrastructure and deployment environments.",
+      },
+      {
+        index: "02",
+        title: "Automation",
+        description:
+          "Building automated workflows, CI/CD pipelines, and scalable engineering systems.",
+      },
+      {
+        index: "03",
+        title: "Intelligence",
+        description: "Exploring AI agents, LLM integrations, and intelligent automation.",
+      },
     ],
     portrait: {
       src: "/images/about-limon.jpg",
@@ -91,67 +102,198 @@ export const site = {
     },
   },
 
-  experience: {
-    eyebrow: "Experience",
-    title: "Where the work happens.",
-    lede: "Independent practice in Dhaka. The same desk runs the pipelines and the studio.",
-    items: [
+  expertise: {
+    eyebrow: "What I work with",
+    title: "My Engineering\nToolkit.",
+    cards: [
       {
-        year: "2024 — now",
-        title: "Independent engineer",
-        place: "Dhaka",
-        note: "I design DevSecOps pipelines, cloud security agents, and the infrastructure those agents run on.",
+        title: "Cloud & Infrastructure",
+        description: "Building reliable, scalable, and secure cloud environments.",
+        skills: [
+          "AWS",
+          "Microsoft Azure",
+          "DigitalOcean",
+          "Terraform",
+          "CloudFormation",
+          "Linux Administration",
+          "NGINX",
+        ],
       },
       {
-        year: "2023 — now",
-        title: "Bangla studio",
-        place: "Voice & edit",
-        note: "I write, record, and cut Bangla audiobooks and short-form story videos. The script, the voice, and the edit stay in one pair of hands.",
+        title: "DevOps & Automation",
+        description: "Automating infrastructure, deployment pipelines, and application delivery.",
+        skills: [
+          "Docker",
+          "Kubernetes",
+          "GitHub Actions",
+          "Argo CD",
+          "GitOps",
+          "CI/CD",
+          "Python",
+          "Bash",
+        ],
       },
       {
-        year: "2021 — 2024",
-        title: "Infrastructure & security",
-        place: "Cloud systems",
-        note: "Clusters, identity, and the controls that keep a release from shipping a secret or a wide-open network.",
+        title: "AI Engineering",
+        description:
+          "Developing AI-powered applications, intelligent agents, and LLM-based workflows.",
+        skills: [
+          "Python",
+          "LangChain",
+          "LangGraph",
+          "RAG",
+          "OpenAI API",
+          "Anthropic API",
+          "Google Gemini",
+          "Pinecone",
+          "ChromaDB",
+          "Weaviate",
+        ],
+      },
+      {
+        title: "Security & Observability",
+        description:
+          "Improving infrastructure security, system visibility, and operational reliability.",
+        skills: [
+          "Wazuh",
+          "Grafana",
+          "Prometheus",
+          "Grafana Alloy",
+          "ELK Stack",
+          "Security Automation",
+          "Vulnerability Management",
+          "Infrastructure Hardening",
+        ],
       },
     ],
   },
 
-  skills: {
-    eyebrow: "Skills",
-    title: "Tools I reach for.",
-    lede: "The stack I use when a pipeline, an agent, or a recording has to keep working.",
-    groups: [
+  agents: {
+    eyebrow: "Beyond traditional engineering",
+    title: "Building AI Agents.\nSecuring Their Actions.",
+    description:
+      "Exploring the intersection of AI engineering and security through intelligent agents, controlled tool execution, governance, and secure automation.",
+    areas: [
+      "AI Agent Architecture",
+      "Agent Security & Governance",
+      "Tool Permission Management",
+      "Prompt Injection Protection",
+      "Human-in-the-Loop Systems",
+      "AI Observability",
+    ],
+    flow: [
+      "User",
+      "AI Agent",
+      "Reasoning Engine",
+      "Security & Policy Layer",
+      "Controlled Tool Execution",
+      "Observability",
+    ],
+    projectSlug: "secure-llm-gateway",
+  },
+
+  experience: {
+    eyebrow: "Career journey",
+    title: "Where I've\nMade an Impact.",
+    items: [
       {
-        label: "DevSecOps",
-        items: ["GitHub Actions", "Terraform", "Kubernetes", "OPA", "Trivy", "Semgrep"],
+        company: "Technobd Web Solutions (Pvt.) Ltd.",
+        role: "DevOps Engineer",
+        period: "Oct 2024 — Present · Dhaka, Bangladesh",
+        responsibilities: [
+          "Manage CI/CD pipelines for 50+ projects across PHP, Python, Ruby, Node.js, and React.",
+          "Run FinTech deployments for payment gateways, transaction APIs, and wallet services with zero-downtime releases.",
+          "Support EdTech platform infrastructure including LMS backends and student data APIs.",
+          "Develop and operate RAG applications and LLM-integrated APIs on AWS with LangChain and N8N.",
+          "Apply LLM security controls with LlamaFirewall and NeMo Guardrails for prompt injection defense.",
+          "Manage multi-cloud infrastructure on AWS, Azure, DigitalOcean, and Cloudflare with Docker and Kubernetes.",
+          "Maintain observability with Grafana, Prometheus, and Uptime Kuma, plus ISO 27001-aligned security scanning.",
+        ],
+        technologies: [
+          "AWS",
+          "Azure",
+          "Docker",
+          "Kubernetes",
+          "GitHub Actions",
+          "Jenkins",
+          "LangChain",
+          "RAG",
+          "Grafana",
+        ],
       },
       {
-        label: "Agents & cloud",
-        items: ["Python", "TypeScript", "AWS", "IAM", "Evals", "Gateways"],
+        company: "Moblax.cz",
+        role: "DevOps Engineer",
+        period: "Jan 2023 — Mar 2024 · Czech Republic (Remote)",
+        responsibilities: [
+          "Maintained AWS and DigitalOcean infrastructure for high-availability production workloads.",
+          "Implemented CI/CD with GitHub Actions and CloudFormation.",
+          "Configured firewalls, OpenVPN, NAT, DNS, and SFTP security controls.",
+          "Built Python automation to remove repetitive operational work.",
+          "Designed and integrated REST APIs connecting Shopify, Odoo, and Baselinker.",
+        ],
+        technologies: [
+          "AWS",
+          "DigitalOcean",
+          "GitHub Actions",
+          "CloudFormation",
+          "Python",
+          "OpenVPN",
+        ],
       },
       {
-        label: "Studio",
-        items: ["Voice recording", "Bangla script", "Edit", "YouTube Shorts", "TikTok"],
+        company: "Intelligent Image Management Limited (IIML)",
+        role: "System Engineer",
+        period: "Oct 2021 — Oct 2024 · Mirpur DOHS, Dhaka",
+        responsibilities: [
+          "Managed Active Directory, file servers, IIS, WSUS, Hyper-V, Linux, and database servers.",
+          "Operated firewall, switch, NAS, Nginx/Apache, NAT, DNS, and SFTP infrastructure.",
+          "Monitored AWS services including EC2, RDS, ECS, Lambda, and DynamoDB.",
+          "Built CI/CD and infrastructure-as-code workflows with CloudFormation.",
+          "Ran vulnerability assessments with Wazuh SIEM and maintained Grafana, Prometheus, and Zabbix monitoring.",
+          "Led the AVCPR Django/MySQL/AWS application with research published in the ACM Digital Library.",
+        ],
+        technologies: [
+          "AWS",
+          "CloudFormation",
+          "Wazuh",
+          "Grafana",
+          "Prometheus",
+          "Django",
+          "Python",
+          "Linux",
+        ],
       },
     ],
+  },
+
+  insights: {
+    eyebrow: "Thoughts & technical notes",
+    title: "Ideas, Insights &\nEngineering Notes.",
+    lede: "Notes on AI agents, infrastructure, security, and the systems that keep production calm.",
   },
 
   contact: {
-    eyebrow: "Contact",
-    title: "Let's build something.",
-    lede: "Send a note. I read them myself and reply from Dhaka.",
-    emailLabel: "Email",
-    socialLabel: "Elsewhere",
+    eyebrow: "Let's connect",
+    title: "Have an Idea?\nLet's Build Something.",
+    lede: "Whether you're looking for cloud infrastructure expertise, DevSecOps engineering, AI-powered systems, or someone to solve complex technical challenges, I'd love to hear about it.",
+    channels: [
+      { label: "Email", href: "mailto:hello@mdlimon.com", value: "hello@mdlimon.com" },
+      { label: "LinkedIn", href: "", value: "LinkedIn" },
+      { label: "GitHub", href: "", value: "GitHub" },
+      { label: "WhatsApp", href: "", value: "WhatsApp" },
+    ],
   },
 
   socials: [
-    { label: "YouTube", href: "" },
-    { label: "TikTok", href: "" },
+    { label: "Email", href: "mailto:hello@mdlimon.com" },
+    { label: "LinkedIn", href: "" },
+    { label: "GitHub", href: "" },
   ],
 
   footer: {
-    blurb: "DevOps and DevSecOps engineer. I build AI agents and cloud security infrastructure.",
+    blurb: "DevSecOps Engineer · Agentic AI",
+    tagline: "Building secure systems for a smarter future.",
     year: 2026,
   },
 };

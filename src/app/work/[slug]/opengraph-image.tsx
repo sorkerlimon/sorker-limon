@@ -12,8 +12,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return renderOg(
     projectOgCard({
       title: project?.title ?? "Selected work",
-      metric: project?.metric ?? "Work",
-      metricLabel: project?.metricLabel ?? "MD Limon",
+      metric: project?.category ?? "Work",
+      metricLabel: project?.highlight ?? "MD Limon",
       photo: await loadOgPhoto(),
     }),
   );

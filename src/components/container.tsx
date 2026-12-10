@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** Edge-to-edge page gutter. Sections are not boxed in a centered column. */
+/** Shared page shell — 1360px max width with equal side gutters. */
 export function Container({
   children,
   className,
@@ -9,5 +9,9 @@ export function Container({
   children: ReactNode;
   className?: string;
 }) {
-  return <div className={cn("w-full px-5 sm:px-10 lg:px-16", className)}>{children}</div>;
+  return (
+    <div className={cn("mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-10", className)}>
+      {children}
+    </div>
+  );
 }

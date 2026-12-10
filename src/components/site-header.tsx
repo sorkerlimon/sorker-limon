@@ -4,6 +4,7 @@ import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { Container } from "@/components/container";
 import { CloseIcon, MenuIcon } from "@/components/icons";
 import { LogoMark } from "@/components/logo-mark";
 import { site } from "@/data/site";
@@ -17,31 +18,21 @@ function sectionId(href: string) {
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("");
-  const [introDone, setIntroDone] = useState(false);
+  const [active, setActive] = useState("top");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
-  const lastY = useRef(0);
   const menuId = useId();
-  const onHero = pathname === "/" && !scrolled;
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIntroDone(true), 800);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 12);
-      if (!open) setHidden(y > lastY.current && y > 140);
-      lastY.current = y;
       const marker = y + 140;
-      let current = "";
+      let current = "top";
       for (const item of site.nav) {
         const id = sectionId(item.href);
+        if (!id || id === "top") continue;
         const el = document.getElementById(id);
         if (el && el.offsetTop <= marker) current = id;
       }
@@ -53,7 +44,7 @@ export function SiteHeader() {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [open]);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -87,147 +78,143 @@ export function SiteHeader() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const tone = onHero ? "text-[#f4f0e8]/80 hover:text-[#f4f0e8]" : "text-foreground/80 hover:text-foreground";
-
   return (
-    <MotionConfig reducedMotion="never">
-      <motion.header
-        id="top"
-        className="intro-safe fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4"
-        initial={{ y: -24, opacity: 0 }}
-        animate={{ y: hidden && !open ? "-150%" : 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: introDone ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div
-          className={cn(
-            "mx-auto flex max-w-[72rem] items-center gap-3 rounded-full border px-2.5 py-2 backdrop-blur-xl sm:px-3",
-            onHero ? "border-white/25 bg-[#070b12]/82 text-[#f4f0e8]" : "border-line bg-background/88 text-foreground",
-          )}
-        >
-          <Link href="/" onClick={() => setOpen(false)} className="min-w-0 pr-1">
-            <LogoMark variant="full" />
-          </Link>
-
-          <nav aria-label="Primary" className="mx-auto hidden lg:block">
-            <ul className="flex items-center">
-              {site.nav.map((item) => {
-                const id = sectionId(item.href);
-                const isActive = item.href === "/blog" ? pathname.startsWith("/blog") : pathname === "/" && active === id;
-                return (
-                  <li key={item.href} className="relative">
-                    {isActive ? (
-                      <motion.span
-                        layoutId="nav-active"
-                        className={cn("absolute inset-0 rounded-full", onHero ? "bg-white/14" : "bg-foreground/10")}
-                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                      />
-                    ) : null}
-                    <a
-                      href={item.href}
-                      aria-current={isActive ? "true" : undefined}
-                      onClick={() => setActive(id)}
-                      className={cn(
-                        "relative z-10 block rounded-full px-3 py-1.5 text-[14.5px] font-medium",
-                        tone,
-                        isActive && (onHero ? "text-[#f4f0e8]" : "text-foreground"),
-                      )}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-
-          <div className="ml-auto flex items-center gap-2">
-            <p className={cn("hidden items-center gap-2 lg:flex", onHero ? "text-[#f4f0e8]/85" : "text-foreground/80")}>
-              <AvailabilityDot />
-              <span className="font-mono text-[11px] tracking-[0.12em] uppercase">Available for work</span>
-            </p>
-            <a
-              href={site.cta.href}
-              className="hidden h-10 items-center rounded-full bg-coral-strong px-4 text-[14px] font-medium text-white hover:brightness-110 lg:inline-flex"
+    <MotionConfig reducedMotion="user">
+      {/* No transform hide animation — keeps position:fixed relative to the viewport. */}
+      <header id="top" className="pointer-events-none fixed inset-x-0 top-0 z-[60] pt-3 sm:pt-4">
+        <Container className="pointer-events-auto">
+          <div
+            className={cn(
+              "relative grid w-full grid-cols-[auto_1fr_auto] items-stretch gap-3 rounded-full border px-2.5 py-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 sm:px-3",
+              scrolled
+                ? "border-line bg-[#080a0f]/95 text-foreground shadow-[0_18px_50px_-28px_rgba(0,0,0,0.85)]"
+                : "border-white/10 bg-[#080a0f]/55 text-foreground",
+            )}
+          >
+            <Link
+              href="/"
+              onClick={() => setOpen(false)}
+              className="relative z-10 flex h-full min-w-0 items-center"
             >
-              {site.cta.label}
-            </a>
-            <span className="lg:hidden" title="Available for work">
-              <AvailabilityDot label="Available for work" />
-            </span>
-            <button
-              ref={menuButtonRef}
-              type="button"
-              className={cn(
-                "grid h-10 w-10 place-items-center rounded-full border lg:hidden",
-                onHero ? "border-white/25" : "border-line",
-              )}
-              aria-expanded={open}
-              aria-controls={menuId}
-              aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => {
-                if (open) {
-                  setOpen(false);
-                  menuButtonRef.current?.focus();
-                } else {
-                  setHidden(false);
-                  setOpen(true);
-                }
-              }}
+              <LogoMark variant="full" />
+            </Link>
+
+            <nav
+              aria-label="Primary"
+              className="pointer-events-none absolute inset-y-0 left-1/2 hidden -translate-x-1/2 items-center lg:flex"
             >
-              {open ? <CloseIcon /> : <MenuIcon />}
-            </button>
+              <ul className="pointer-events-auto flex items-center">
+                {site.nav.map((item) => {
+                  const id = sectionId(item.href);
+                  const isActive =
+                    pathname === "/" && (id === "top" ? active === "top" : active === id);
+                  return (
+                    <li key={item.href} className="relative">
+                      {isActive ? (
+                        <motion.span
+                          layoutId="nav-active"
+                          className="absolute inset-0 rounded-full bg-accent/15"
+                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        />
+                      ) : null}
+                      <a
+                        href={item.href}
+                        aria-current={isActive ? "true" : undefined}
+                        onClick={() => setActive(id || "top")}
+                        className={cn(
+                          "relative z-10 block rounded-full px-3 py-1.5 text-[13.5px] font-medium text-foreground/70 transition-colors hover:text-foreground",
+                          isActive && "text-accent",
+                        )}
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <div className="relative z-10 col-start-3 flex h-full items-center justify-end gap-2">
+              <p className="hidden items-center gap-2 text-[#d0d4db] xl:flex">
+                <AvailabilityDot />
+                <span className="font-mono text-[13px] tracking-[0.1em] uppercase">
+                  {site.availability.label}
+                </span>
+              </p>
+              <a
+                href={site.cta.href}
+                className="hidden h-10 items-center rounded-full bg-accent-strong px-4 text-[13.5px] font-semibold text-white hover:brightness-110 lg:inline-flex"
+              >
+                {site.cta.label}
+              </a>
+              <span className="lg:hidden" title={site.availability.label}>
+                <AvailabilityDot label={site.availability.label} />
+              </span>
+              <button
+                ref={menuButtonRef}
+                type="button"
+                className="grid h-11 w-11 place-items-center rounded-full border border-line lg:hidden"
+                aria-expanded={open}
+                aria-controls={menuId}
+                aria-label={open ? "Close menu" : "Open menu"}
+                onClick={() => setOpen((value) => !value)}
+              >
+                {open ? <CloseIcon /> : <MenuIcon />}
+              </button>
+            </div>
           </div>
-        </div>
-      </motion.header>
+        </Container>
+      </header>
 
       <AnimatePresence>
-          {open ? (
-            <motion.div
-              id={menuId}
-              key="mobile-nav"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Menu"
-              className="fixed inset-0 z-40 bg-[#070b12]/94 backdrop-blur-2xl lg:hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.28 }}
-            >
-              <nav aria-label="Mobile" className="flex h-full flex-col justify-end px-6 pt-28 pb-10">
-                <div className="mb-8">
-                  <LogoMark variant="full" />
-                </div>
-                <ul className="flex flex-col">
-                  {site.nav.map((item, index) => (
-                    <motion.li
-                      key={item.href}
-                      initial={{ opacity: 0, y: 18 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.04 * index, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        {open ? (
+          <motion.div
+            id={menuId}
+            key="mobile-nav"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            className="fixed inset-0 z-[55] bg-[#080a0f]/96 backdrop-blur-2xl lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28 }}
+          >
+            <nav aria-label="Mobile" className="flex h-full flex-col px-6 pt-28 pb-10">
+              <ul className="flex flex-1 flex-col justify-center">
+                {site.nav.map((item, index) => (
+                  <motion.li
+                    key={item.href}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.04 * index, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <a
+                      ref={index === 0 ? firstLinkRef : undefined}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="flex min-h-14 items-baseline gap-4 border-b border-white/10 py-3 text-foreground"
                     >
-                      <a
-                        ref={index === 0 ? firstLinkRef : undefined}
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        className="flex items-baseline gap-4 border-b border-white/10 py-3 text-[#f4f0e8]"
-                      >
-                        <span className="font-mono text-xs text-[#f09988]">{String(index + 1).padStart(2, "0")}</span>
-                        <span className="font-display text-5xl leading-none font-semibold tracking-[-0.03em]">{item.label}</span>
-                      </a>
-                    </motion.li>
-                  ))}
-                </ul>
-                <a
-                  href={site.cta.href}
-                  onClick={() => setOpen(false)}
-                  className="mt-8 inline-flex h-12 w-full items-center justify-center rounded-full bg-coral-strong text-[15px] font-medium text-white"
-                >
-                  {site.cta.label}
-                </a>
-              </nav>
-            </motion.div>
-          ) : null}
+                      <span className="font-mono text-xs text-accent">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-display text-4xl leading-none font-semibold tracking-[-0.03em] sm:text-5xl">
+                        {item.label}
+                      </span>
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+              <a
+                href={site.cta.href}
+                onClick={() => setOpen(false)}
+                className="mt-8 inline-flex h-12 w-full items-center justify-center rounded-full bg-accent-strong text-[15px] font-semibold text-white"
+              >
+                {site.cta.label}
+              </a>
+            </nav>
+          </motion.div>
+        ) : null}
       </AnimatePresence>
     </MotionConfig>
   );
@@ -235,9 +222,14 @@ export function SiteHeader() {
 
 function AvailabilityDot({ label }: { label?: string }) {
   return (
-    <span className="relative flex h-2 w-2" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-      <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-[#3ddc84]" />
-      <span className="relative h-2 w-2 rounded-full bg-[#3ddc84]" />
+    <span
+      className="relative flex h-2 w-2"
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
+    >
+      <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-dot" />
+      <span className="relative h-2 w-2 rounded-full bg-dot" />
     </span>
   );
 }

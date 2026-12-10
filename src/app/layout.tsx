@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Manrope, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { Providers } from "@/components/providers";
 import { site } from "@/data/site";
@@ -20,6 +20,13 @@ const sans = Inter({
   display: "swap",
 });
 
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -27,7 +34,7 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const themeBoot = `(function(){try{var t=localStorage.getItem("limon-theme");if(t==="light"){document.documentElement.classList.remove("dark");}else{document.documentElement.classList.add("dark");}}catch(e){}})();`;
+const themeBoot = `(function(){try{document.documentElement.classList.add("dark");}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -60,15 +67,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#081018",
-  colorScheme: "dark light",
+  themeColor: "#080A0F",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable} dark h-full`}
+      className={`${display.variable} ${sans.variable} ${manrope.variable} ${mono.variable} dark h-full`}
       suppressHydrationWarning
     >
       <body className="min-h-full bg-background font-sans text-[17px] leading-relaxed text-foreground antialiased">

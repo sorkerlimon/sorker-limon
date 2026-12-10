@@ -1,78 +1,49 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { useLayoutEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 
-const wordMotion = {
-  initial: { opacity: 0, y: "0.45em", filter: "blur(8px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const } },
-  exit: { opacity: 0, y: "-0.35em", filter: "blur(6px)", transition: { duration: 0.22 } },
-};
+const HOLD_MS = 2500;
+const TRANSITION_S = 0.35;
 
-export function HeroSentence({
-  before,
-  after,
-  words,
-  word,
-}: {
-  before: string;
-  after: string;
-  words: string[];
-  word: string;
-}) {
-  const spoken = `${before} ${word} ${after}`;
+export function HeroRotatingHeadline({ words }: { words: string[] }) {
+  const reduce = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const word = words[index] ?? words[0] ?? "";
+  const label = `${word}.`;
+
+  useEffect(() => {
+    if (reduce || words.length < 2) return;
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % words.length);
+    }, HOLD_MS);
+    return () => window.clearInterval(timer);
+  }, [reduce, words]);
+
+  const reducedLabel = `${words.includes("Automate") ? "Automate" : word}.`;
 
   return (
-    <span className="block">
-      <span className="sr-only">{spoken}</span>
-      <span aria-hidden="true" className="block">
-        <span className="hero-line block sm:whitespace-nowrap">
-          <span>{before}</span> <WordSlot words={words} word={word} />
-        </span>{" "}
-        <span className="hero-line block">{after}</span>
+    <span className="block whitespace-nowrap">
+      <span className="sr-only">{`I ${words.join(", ")}`}</span>
+      <span aria-hidden="true" className="inline-flex items-baseline whitespace-nowrap">
+        <span className="text-foreground">I&nbsp;</span>
+        {reduce ? (
+          <span className="text-accent">{reducedLabel}</span>
+        ) : (
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={label}
+              className="inline-block whitespace-nowrap text-accent"
+              initial={{ opacity: 0, y: "0.28em" }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: "-0.22em" }}
+              transition={{ duration: TRANSITION_S, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {label}
+            </motion.span>
+          </AnimatePresence>
+        )}
       </span>
     </span>
-  );
-}
-
-function WordSlot({ word }: { words: string[]; word: string }) {
-  const measureRef = useRef<HTMLSpanElement>(null);
-  const [width, setWidth] = useState<number | null>(null);
-
-  // Measure the CURRENT word only, so the slot hugs it and the following text
-  // sits exactly one normal space after it.
-  useLayoutEffect(() => {
-    const node = measureRef.current;
-    if (!node) return;
-    const update = () => setWidth(node.getBoundingClientRect().width);
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(node);
-    document.fonts?.ready.then(update).catch(() => undefined);
-    return () => observer.disconnect();
-  }, [word]);
-
-  return (
-    <motion.span
-      className="relative inline-block align-baseline whitespace-nowrap"
-      initial={false}
-      animate={width === null ? undefined : { width }}
-      transition={{ duration: 0.4, ease: "easeInOut" }}
-    >
-      {/* Invisible in-flow copy of the current word: gives height + baseline (and the
-          natural width before hydration / without JS). */}
-      <span aria-hidden="true" className="invisible">
-        {word}
-      </span>
-      {/* Out-of-flow measurer with the same inherited font classes. */}
-      <span ref={measureRef} aria-hidden="true" className="pointer-events-none invisible absolute top-0 left-0">
-        {word}
-      </span>
-      <AnimatePresence mode="wait">
-        <motion.span key={word} className="absolute top-0 left-0 text-coral" {...wordMotion}>
-          {word}
-        </motion.span>
-      </AnimatePresence>
-    </motion.span>
   );
 }

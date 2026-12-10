@@ -1,5 +1,12 @@
 import type { Project } from "@/data/projects";
 import { ClusterCover } from "./cluster";
+import {
+  EducationCover,
+  GamingCover,
+  HrCover,
+  MarketplaceCover,
+  PaymentCover,
+} from "./editorial";
 import { GatewayCover } from "./gateway";
 import { IncidentCover } from "./incident";
 import { PipelineCover } from "./pipeline";
@@ -13,6 +20,11 @@ const covers = {
   incident: IncidentCover,
   gateway: GatewayCover,
   voice: VoiceCover,
+  payment: PaymentCover,
+  education: EducationCover,
+  hr: HrCover,
+  marketplace: MarketplaceCover,
+  gaming: GamingCover,
 } as const;
 
 export function ProjectCover({ cover, title }: { cover: Project["cover"]; title: string }) {

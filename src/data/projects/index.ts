@@ -1,23 +1,31 @@
-import { incidentAgent } from "./ai-incident-response-agent";
-import { banglaStories } from "./bangla-stories-audiobooks";
-import { postureAgent } from "./cloud-security-posture-agent";
-import { pipelineAgent } from "./devsecops-pipeline-agent";
+import { authpay } from "./authpay";
+import { classtune } from "./classtune";
+import { dreamhrAi } from "./dreamhr-ai";
+import { gameOfUnity } from "./game-of-unity";
+import { mewzones } from "./mewzones";
 import { llmGateway } from "./secure-llm-gateway";
 import type { Project } from "./types";
-import { zeroTrustCluster } from "./zero-trust-kubernetes";
 
-export type { Project, ProjectLink } from "./types";
+export type { Project, ProjectLink, ProjectCoverId } from "./types";
 
-export const categories = ["All", "DevSecOps", "AI Agents", "Cloud", "Creator"] as const;
+export const categories = [
+  "All",
+  "Payment Infrastructure",
+  "Cloud & DevOps",
+  "AI-Powered SaaS",
+  "Backend Engineering",
+  "Gaming Platform",
+  "AI Agents",
+] as const;
 export type Category = (typeof categories)[number];
 
 export const projects: Project[] = [
-  pipelineAgent,
-  postureAgent,
-  zeroTrustCluster,
-  incidentAgent,
+  authpay,
+  classtune,
+  dreamhrAi,
+  mewzones,
+  gameOfUnity,
   llmGateway,
-  banglaStories,
 ];
 
 export function getProject(slug: string) {
