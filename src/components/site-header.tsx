@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Container } from "@/components/container";
-import { CloseIcon, MenuIcon } from "@/components/icons";
+import { CloseIcon, GitHubIcon, LinkedInIcon, MenuIcon } from "@/components/icons";
 import { LogoMark } from "@/components/logo-mark";
 import { site } from "@/data/site";
 import { cn } from "@/lib/cn";
@@ -134,13 +134,32 @@ export function SiteHeader() {
               </ul>
             </nav>
 
-            <div className="relative z-10 col-start-3 flex h-full items-center justify-end gap-2">
+            <div className="relative z-10 col-start-3 flex h-full items-center justify-end gap-1.5 sm:gap-2">
               <p className="hidden items-center gap-2 text-[#d0d4db] xl:flex">
                 <AvailabilityDot />
                 <span className="font-mono text-[13px] tracking-[0.1em] uppercase">
                   {site.availability.label}
                 </span>
               </p>
+              <a
+                href={site.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 text-foreground/75 transition-colors hover:border-white/30 hover:text-foreground lg:inline-flex"
+                aria-label="GitHub"
+              >
+                <GitHubIcon className="h-4 w-4" />
+              </a>
+              <a
+                href={site.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 text-foreground/75 transition-colors hover:border-white/30 hover:text-foreground lg:inline-flex"
+                aria-label="LinkedIn (update URL in site.ts)"
+                title="Replace linkedinUrl in site.ts"
+              >
+                <LinkedInIcon className="h-4 w-4" />
+              </a>
               <a
                 href={site.cta.href}
                 className="hidden h-10 items-center rounded-full bg-accent-strong px-4 text-[13.5px] font-semibold text-white hover:brightness-110 lg:inline-flex"
@@ -205,13 +224,36 @@ export function SiteHeader() {
                   </motion.li>
                 ))}
               </ul>
-              <a
-                href={site.cta.href}
-                onClick={() => setOpen(false)}
-                className="mt-8 inline-flex h-12 w-full items-center justify-center rounded-full bg-accent-strong text-[15px] font-semibold text-white"
-              >
-                {site.cta.label}
-              </a>
+              <div className="mt-8 flex items-center gap-3">
+                <a
+                  href={site.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="grid h-12 w-12 place-items-center rounded-full border border-white/15 text-foreground/80"
+                  aria-label="GitHub"
+                >
+                  <GitHubIcon className="h-[18px] w-[18px]" />
+                </a>
+                <a
+                  href={site.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="grid h-12 w-12 place-items-center rounded-full border border-white/15 text-foreground/80"
+                  aria-label="LinkedIn (update URL in site.ts)"
+                  title="Replace linkedinUrl in site.ts"
+                >
+                  <LinkedInIcon className="h-[18px] w-[18px]" />
+                </a>
+                <a
+                  href={site.cta.href}
+                  onClick={() => setOpen(false)}
+                  className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-accent-strong text-[15px] font-semibold text-white"
+                >
+                  {site.cta.label}
+                </a>
+              </div>
             </nav>
           </motion.div>
         ) : null}

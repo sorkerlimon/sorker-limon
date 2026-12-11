@@ -20,7 +20,7 @@ export const site = {
     { label: "Projects", href: "/#projects" },
     { label: "Expertise", href: "/#expertise" },
     { label: "Experience", href: "/#experience" },
-    { label: "Insights", href: "/#insights" },
+    { label: "Blog", href: "/#insights" },
   ],
 
   cta: {
@@ -32,20 +32,24 @@ export const site = {
     label: "Available for work",
   },
 
-  /** TODO: replace with your real GitHub profile URL */
-  githubUrl: "https://github.com/YOUR_GITHUB_USERNAME",
+  githubUrl: "https://github.com/sorkerlimon",
+
+  /** TODO: replace with your real LinkedIn profile URL */
+  linkedinUrl: "https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME",
 
   hero: {
     eyebrow: "DevSecOps Engineer · Agentic AI · Cloud Security",
-    rotatingWords: ["Build", "Secure", "Automate"],
-    description:
-      "I build secure cloud infrastructure and AI agents that automate business workflows.",
+    headline: {
+      before: "I ",
+      highlight: "secure and automate",
+      after: " cloud infrastructure.",
+    },
     primaryCta: { label: "Explore My Projects", href: "/#projects" },
     secondaryCta: { label: "Download CV", href: "/MD_Limon.pdf" },
     cvPath: "/MD_Limon.pdf",
     trust: [
-      { value: "5+", label: "Years of engineering experience" },
-      { value: "50+", label: "Production deployments" },
+      { value: "5+", label: "Years" },
+      { value: "30+", label: "Projects" },
       { value: "FinTech & EdTech", label: "Industry focus" },
     ],
     portrait: {
@@ -54,13 +58,32 @@ export const site = {
     },
   },
 
-  /** Grouped tech strip — add a category or tool here to update the hero footer. */
+  /** Domain groups for the tech strip marquee (order matters). */
   techStrip: [
+    {
+      category: "AI & Agents",
+      tools: ["Python", "FastAPI", "RAG", "LangChain", "LangGraph", "MCP", "n8n", "OpenAI", "Claude"],
+      accent: true,
+    },
+    {
+      category: "AI Security",
+      tools: [
+        "Guardrails",
+        "Prompt Injection Testing",
+        "NeMo Guardrails",
+        "Llama Guard",
+        "Promptfoo",
+      ],
+      accent: true,
+    },
     { category: "Cloud & IaC", tools: ["AWS", "Terraform"] },
+    {
+      category: "DevSecOps",
+      tools: ["SonarQube (SAST)", "OWASP ZAP (DAST)", "Trivy", "Gitleaks", "SafeLine WAF"],
+    },
     { category: "Containers", tools: ["Docker", "Kubernetes"] },
-    { category: "CI/CD & GitOps", tools: ["GitHub Actions", "Argo CD"] },
+    { category: "CI/CD", tools: ["GitHub Actions", "Argo CD"] },
     { category: "Observability", tools: ["Grafana", "Prometheus"] },
-    { category: "AI & Automation", tools: ["Python", "FastAPI", "RAG"] },
   ],
 
   work: {
