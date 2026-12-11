@@ -3,7 +3,8 @@ import type { Project } from "./types";
 export const dreamhrAi: Project = {
   slug: "dreamhr-ai",
   title: "DreamHR AI",
-  summary: "An AI-powered workforce productivity and employee monitoring platform.",
+  summary:
+    "AI & cloud engineer for a workforce productivity platform with AI integrations and cloud infrastructure.",
   year: "Featured",
   role: "AI & cloud engineer",
   category: "AI-Powered SaaS",

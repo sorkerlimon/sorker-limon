@@ -3,7 +3,8 @@ import type { Project } from "./types";
 export const authpay: Project = {
   slug: "authpay",
   title: "AuthPay",
-  summary: "A payment platform built with AWS infrastructure and serverless microservices.",
+  summary:
+    "Cloud & infrastructure engineer for a payment platform on AWS with serverless microservices.",
   year: "Featured",
   role: "Cloud & infrastructure engineer",
   category: "Payment Infrastructure",

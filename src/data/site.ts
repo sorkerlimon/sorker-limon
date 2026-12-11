@@ -7,12 +7,13 @@
 export const site = {
   name: "MD Limon",
   shortName: "Limon",
-  role: "DevSecOps Engineer",
-  location: "Dhaka, Bangladesh",
+  role: "DevOps Engineer",
+  location: "Mirpur 10, Dhaka-1216, Bangladesh",
   url: "https://mdlimon.com",
-  email: "hello@mdlimon.com",
+  email: "sorkerlimon18@gmail.com",
+  phone: "+8801635200923",
   description:
-    "MD Limon is a DevOps engineer with 5+ years of experience delivering cloud infrastructure, CI/CD automation, and AI-powered systems for SaaS, FinTech, and EdTech products.",
+    "MD Limon is a DevOps Engineer with 4+ years of hands-on experience delivering cloud infrastructure, CI/CD automation, and system reliability for SaaS, FinTech, and EdTech products.",
   tagline: "Building secure systems for a smarter future.",
 
   nav: [
@@ -33,12 +34,10 @@ export const site = {
   },
 
   githubUrl: "https://github.com/sorkerlimon",
-
-  /** TODO: replace with your real LinkedIn profile URL */
-  linkedinUrl: "https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME",
+  linkedinUrl: "https://www.linkedin.com/in/sorkerlimon",
 
   hero: {
-    eyebrow: "DevSecOps Engineer · Agentic AI · Cloud Security",
+    eyebrow: "DevOps Engineer · Agentic AI · Cloud Security",
     headline: {
       before: "I ",
       highlight: "secure and automate",
@@ -48,7 +47,7 @@ export const site = {
     secondaryCta: { label: "Download CV", href: "/MD_Limon.pdf" },
     cvPath: "/MD_Limon.pdf",
     trust: [
-      { value: "5+", label: "Years" },
+      { value: "4+", label: "Years" },
       { value: "30+", label: "Projects" },
       { value: "FinTech & EdTech", label: "Industry focus" },
     ],
@@ -96,7 +95,7 @@ export const site = {
     eyebrow: "A little about me",
     title: "Engineering Beyond\nThe Ordinary.",
     paragraphs: [
-      "I'm a BSc Engineering graduate in Computer Science & Engineering from World University of Bangladesh (2022, CGPA 3.46/4.00), with over five years of hands-on experience across IT infrastructure, DevOps, cloud technologies, and backend development.",
+      "I'm a BSc Engineering graduate in Computer Science & Engineering from World University of Bangladesh (2022, CGPA 3.46/4.00), with 4+ years of hands-on experience across IT infrastructure, DevOps, cloud technologies, and backend development.",
       "I deliver cloud infrastructure, CI/CD automation, and system reliability for SaaS, FinTech, and EdTech products—while building and operating AI-powered services including RAG pipelines and LLM-integrated APIs.",
       "I enjoy solving complex infrastructure challenges, automating repetitive processes, and turning ideas into production-ready applications.",
     ],
@@ -224,13 +223,15 @@ export const site = {
         role: "DevOps Engineer",
         period: "Oct 2024 — Present · Dhaka, Bangladesh",
         responsibilities: [
-          "Manage CI/CD pipelines for 50+ projects across PHP, Python, Ruby, Node.js, and React.",
-          "Run FinTech deployments for payment gateways, transaction APIs, and wallet services with zero-downtime releases.",
-          "Support EdTech platform infrastructure including LMS backends and student data APIs.",
-          "Develop and operate RAG applications and LLM-integrated APIs on AWS with LangChain and N8N.",
-          "Apply LLM security controls with LlamaFirewall and NeMo Guardrails for prompt injection defense.",
-          "Manage multi-cloud infrastructure on AWS, Azure, DigitalOcean, and Cloudflare with Docker and Kubernetes.",
-          "Maintain observability with Grafana, Prometheus, and Uptime Kuma, plus ISO 27001-aligned security scanning.",
+          "Managed and maintained CI/CD pipelines for 30+ projects across PHP, Python, Ruby, Node.js, and React using GitHub Actions, Jenkins, and Azure DevOps.",
+          "Managed FinTech application deployments including payment gateways, transaction APIs, and digital wallet services with zero-downtime release processes and PCI-DSS-aligned controls.",
+          "Oversaw EdTech platform infrastructure including LMS backends and student data APIs, coordinating releases around academic schedules.",
+          "Developed, deployed, and maintained RAG applications with document ingestion, embeddings, vector storage, and LLM API integration on AWS.",
+          "Built and managed LLM-integrated API services with agent workflows via LangChain and N8N; handled model serving and API cost controls on Kubernetes.",
+          "Implemented LLM security controls using LlamaFirewall and NeMo Guardrails for prompt injection defense, output validation, and model safety policies.",
+          "Managed multi-cloud infrastructure on AWS, Azure, DigitalOcean, and Cloudflare; containerized 30+ microservices with Docker and Kubernetes.",
+          "Integrated SonarQube and OWASP ZAP into pipelines and maintained ISO 27001 compliance through regular vulnerability scans.",
+          "Configured Grafana, Prometheus, and Uptime Kuma observability and built on-call runbooks protecting SLA commitments.",
         ],
         technologies: [
           "AWS",
@@ -249,11 +250,10 @@ export const site = {
         role: "DevOps Engineer",
         period: "Jan 2023 — Mar 2024 · Czech Republic (Remote)",
         responsibilities: [
-          "Maintained AWS and DigitalOcean infrastructure for high-availability production workloads.",
-          "Implemented CI/CD with GitHub Actions and CloudFormation.",
-          "Configured firewalls, OpenVPN, NAT, DNS, and SFTP security controls.",
-          "Built Python automation to remove repetitive operational work.",
-          "Designed and integrated REST APIs connecting Shopify, Odoo, and Baselinker.",
+          "Maintained AWS and DigitalOcean infrastructure (EC2, RDS, ECS, Lambda, DynamoDB) for high-availability production workloads.",
+          "Implemented CI/CD pipelines via GitHub Actions and CloudFormation; configured firewalls, OpenVPN, NAT, DNS, and SFTP security stack.",
+          "Developed Python automation scripts eliminating repetitive operational tasks for the infrastructure team.",
+          "Designed and integrated RESTful APIs connecting Shopify, Odoo, and Baselinker platforms.",
         ],
         technologies: [
           "AWS",
@@ -269,12 +269,13 @@ export const site = {
         role: "System Engineer",
         period: "Oct 2021 — Oct 2024 · Mirpur DOHS, Dhaka",
         responsibilities: [
-          "Managed Active Directory, file servers, IIS, WSUS, Hyper-V, Linux, and database servers.",
-          "Operated firewall, switch, NAS, Nginx/Apache, NAT, DNS, and SFTP infrastructure.",
-          "Monitored AWS services including EC2, RDS, ECS, Lambda, and DynamoDB.",
-          "Built CI/CD and infrastructure-as-code workflows with CloudFormation.",
-          "Ran vulnerability assessments with Wazuh SIEM and maintained Grafana, Prometheus, and Zabbix monitoring.",
-          "Led the AVCPR Django/MySQL/AWS application with research published in the ACM Digital Library.",
+          "Managed Active Directory, file servers, IIS, WSUS, Hyper-V, Linux, and database servers to ensure operations and data security.",
+          "Managed firewall, switch, NAS, Nginx/Apache, NAT, DNS, and SFTP infrastructure to secure the network environment.",
+          "Maintained and monitored AWS services including EC2, RDS, ECS, Lambda, and DynamoDB.",
+          "Managed CI/CD pipelines using CloudFormation to define and manage infrastructure as code.",
+          "Conducted vulnerability assessments using Wazuh SIEM and Nmap; managed Grafana, Prometheus, Wazuh, and Zabbix monitoring.",
+          "Integrated security tools including Wazuh, SonarQube, OWASP ZAP, and Nessus; maintained ISO 27001 compliance.",
+          "Led the AVCPR application (Django, MySQL, AWS) with research published in the ACM Digital Library.",
         ],
         technologies: [
           "AWS",
@@ -299,23 +300,39 @@ export const site = {
   contact: {
     eyebrow: "Let's connect",
     title: "Have an Idea?\nLet's Build Something.",
-    lede: "Whether you're looking for cloud infrastructure expertise, DevSecOps engineering, AI-powered systems, or someone to solve complex technical challenges, I'd love to hear about it.",
+    lede: "Whether you're looking for cloud infrastructure expertise, DevOps engineering, AI-powered systems, or someone to solve complex technical challenges, I'd love to hear about it.",
     channels: [
-      { label: "Email", href: "mailto:hello@mdlimon.com", value: "hello@mdlimon.com" },
-      { label: "LinkedIn", href: "", value: "LinkedIn" },
-      { label: "GitHub", href: "", value: "GitHub" },
-      { label: "WhatsApp", href: "", value: "WhatsApp" },
+      {
+        label: "Email",
+        href: "mailto:sorkerlimon18@gmail.com",
+        value: "sorkerlimon18@gmail.com",
+      },
+      {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/sorkerlimon",
+        value: "linkedin.com/in/sorkerlimon",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/sorkerlimon",
+        value: "github.com/sorkerlimon",
+      },
+      {
+        label: "WhatsApp",
+        href: "https://wa.me/8801635200923",
+        value: "+880 1635-200923",
+      },
     ],
   },
 
   socials: [
-    { label: "Email", href: "mailto:hello@mdlimon.com" },
-    { label: "LinkedIn", href: "" },
-    { label: "GitHub", href: "" },
+    { label: "Email", href: "mailto:sorkerlimon18@gmail.com" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/sorkerlimon" },
+    { label: "GitHub", href: "https://github.com/sorkerlimon" },
   ],
 
   footer: {
-    blurb: "DevSecOps Engineer · Agentic AI",
+    blurb: "DevOps Engineer · Agentic AI",
     tagline: "Building secure systems for a smarter future.",
     year: 2026,
   },

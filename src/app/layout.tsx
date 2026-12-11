@@ -76,6 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${display.variable} ${sans.variable} ${manrope.variable} ${mono.variable} dark h-full`}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <body className="min-h-full bg-background font-sans text-[17px] leading-relaxed text-foreground antialiased">

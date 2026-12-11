@@ -42,7 +42,7 @@ export function PostAside({ post, headings }: { post: PostMeta; headings: Headin
         />
         <p className="text-sm">
           <span className="font-semibold">{site.name}</span>
-          <span className="block text-muted">DevSecOps Engineer</span>
+          <span className="block text-muted">DevOps Engineer</span>
         </p>
       </div>
       <ShareRow title={post.title} slug={post.slug} />

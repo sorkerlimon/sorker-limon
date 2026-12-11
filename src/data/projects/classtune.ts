@@ -4,7 +4,7 @@ export const classtune: Project = {
   slug: "classtune",
   title: "Classtune",
   summary:
-    "An education technology platform supported by Azure cloud infrastructure and automated deployment workflows.",
+    "Cloud & DevOps engineer for an education platform on Azure with automated deployment workflows.",
   year: "Featured",
   role: "Cloud & DevOps engineer",
   category: "Cloud & DevOps",

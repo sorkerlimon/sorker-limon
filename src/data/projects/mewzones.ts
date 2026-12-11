@@ -4,7 +4,7 @@ export const mewzones: Project = {
   slug: "mewzones",
   title: "MewZones",
   summary:
-    "A marketplace platform with seller management, authentication, and media handling capabilities.",
+    "Backend engineer for a marketplace with seller management, authentication, and media handling.",
   year: "Featured",
   role: "Backend engineer",
   category: "Backend Engineering",

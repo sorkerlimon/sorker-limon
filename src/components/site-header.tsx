@@ -87,7 +87,7 @@ export function SiteHeader() {
             className={cn(
               "relative grid w-full grid-cols-[auto_1fr_auto] items-stretch gap-3 rounded-full border px-2.5 py-2 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 sm:px-3",
               scrolled
-                ? "border-line bg-[#080a0f]/95 text-foreground shadow-[0_18px_50px_-28px_rgba(0,0,0,0.85)]"
+                ? "border-line bg-[#080a0f] text-foreground shadow-[0_18px_50px_-28px_rgba(0,0,0,0.85)]"
                 : "border-white/10 bg-[#080a0f]/55 text-foreground",
             )}
           >
@@ -155,8 +155,7 @@ export function SiteHeader() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 text-foreground/75 transition-colors hover:border-white/30 hover:text-foreground lg:inline-flex"
-                aria-label="LinkedIn (update URL in site.ts)"
-                title="Replace linkedinUrl in site.ts"
+                aria-label="LinkedIn"
               >
                 <LinkedInIcon className="h-4 w-4" />
               </a>
@@ -241,8 +240,7 @@ export function SiteHeader() {
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
                   className="grid h-12 w-12 place-items-center rounded-full border border-white/15 text-foreground/80"
-                  aria-label="LinkedIn (update URL in site.ts)"
-                  title="Replace linkedinUrl in site.ts"
+                  aria-label="LinkedIn"
                 >
                   <LinkedInIcon className="h-[18px] w-[18px]" />
                 </a>

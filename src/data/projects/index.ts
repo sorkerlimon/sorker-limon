@@ -20,12 +20,12 @@ export const categories = [
 export type Category = (typeof categories)[number];
 
 export const projects: Project[] = [
+  llmGateway,
   authpay,
-  classtune,
   dreamhrAi,
+  classtune,
   mewzones,
   gameOfUnity,
-  llmGateway,
 ];
 
 export function getProject(slug: string) {

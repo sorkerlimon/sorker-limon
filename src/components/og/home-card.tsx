@@ -6,7 +6,7 @@ export function homeOgCard(photo: string) {
       <OgMark />
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", fontSize: 28, color: "#f09988", marginBottom: 22 }}>
-          DevSecOps Engineer · Agentic AI · Cloud Security
+          DevOps Engineer · Agentic AI · Cloud Security
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", maxWidth: 640, fontSize: 52, fontWeight: 700, letterSpacing: -1.4, lineHeight: 1.05 }}>
           <span>Secure your</span>

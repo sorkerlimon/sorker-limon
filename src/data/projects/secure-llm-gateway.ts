@@ -4,7 +4,7 @@ export const llmGateway: Project = {
   slug: "secure-llm-gateway",
   title: "Secure LLM Gateway",
   summary:
-    "One front door for model calls. It checks the caller, redacts secrets, and keeps enough of a log to replay a bad answer.",
+    "Engineer on one front door for model calls — caller checks, secret redaction, and replayable logs.",
   year: "2026",
   role: "Engineer",
   category: "AI Agents",

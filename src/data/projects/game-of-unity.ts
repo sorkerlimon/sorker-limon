@@ -3,7 +3,8 @@ import type { Project } from "./types";
 export const gameOfUnity: Project = {
   slug: "game-of-unity",
   title: "Game of Unity",
-  summary: "An online gaming platform with multiplayer competitions and gaming services.",
+  summary:
+    "Platform engineer for an online gaming platform with multiplayer competitions and gaming services.",
   year: "Featured",
   role: "Platform engineer",
   category: "Gaming Platform",
